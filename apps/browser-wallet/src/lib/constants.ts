@@ -1,0 +1,35 @@
+export const NETWORKS = {
+  mainnet: {
+    name: "Mainnet",
+    rpcUrl: "https://api.mainnet-beta.solana.com",
+    rpcUrls: [
+      "https://api.mainnet-beta.solana.com",
+      "https://solana-rpc.publicnode.com",
+    ],
+    explorerUrl: "https://explorer.solana.com",
+    color: "#14F195",
+  },
+  devnet: {
+    name: "Devnet",
+    rpcUrl: "https://api.devnet.solana.com",
+    rpcUrls: [
+      "https://api.devnet.solana.com",
+    ],
+    explorerUrl: "https://explorer.solana.com/?cluster=devnet",
+    color: "#9945FF",
+  },
+  testnet: {
+    name: "Testnet",
+    rpcUrl: "https://api.testnet.solana.com",
+    rpcUrls: ["https://api.testnet.solana.com"],
+    explorerUrl: "https://explorer.solana.com/?cluster=testnet",
+    color: "#FFB84D",
+  },
+} as const;
+
+export type NetworkId = keyof typeof NETWORKS;
+
+export const DEFAULT_NETWORK: NetworkId = "devnet";
+
+export const VAULKYRIE_CORE_PROGRAM_ID =
+  "HUf5TWL4H18qJigd9m7h6MihX1xnzr2BVbbyGYFLEGPx";

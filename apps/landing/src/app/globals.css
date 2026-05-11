@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+/* ── Vaulkyrie V2 Design Tokens ── */
+:root {
+  --bg-abyss: #020204;
+  --bg-obsidian: #08090b;
+  --bg-card: #0c0d12;
+  --bg-elevated: #111218;
+
+  --neon: #00ffd5;
+  --neon-dim: #00b396;
+  --teal: #14b8a6;
+  --teal-dim: #0d7a6e;
+  --cyan: #dffef3;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-muted: #475569;
+
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-active: rgba(0, 255, 213, 0.2);
+  --glow-primary: rgba(0, 255, 213, 0.15);
+}
+
+@theme inline {
+  --color-background: var(--bg-abyss);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-obsidian);
+  --color-card: var(--bg-card);
+  --color-elevated: var(--bg-elevated);
+
+  --color-neon: var(--neon);
+  --color-neon-dim: var(--neon-dim);
+  --color-teal: var(--teal);
+  --color-cyan: var(--cyan);
+
+  --color-muted: var(--text-secondary);
+  --color-subtle: var(--text-tertiary);
+  --color-dim: var(--text-muted);
+
+  --font-heading: "Space Grotesk", var(--font-space-grotesk), sans-serif;
+  --font-display: var(--font-heading);
+  --font-sans: "Geist Sans", var(--font-geist-sans), sans-serif;
+  --font-mono: "Geist Mono", var(--font-geist-mono), monospace;
+  --font-shard: var(--font-anurati), var(--font-heading), sans-serif;
+}
+
+/* ── Base Reset ── */
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-abyss);
+}
+
+body {
+  background: var(--bg-abyss);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ── Typography Overrides ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: 0;
+  font-weight: 800;
+}
+
+.technical-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.mythic-type {
+  font-family: var(--font-anurati), var(--font-heading), sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.brand-wordmark {
+  font-family: var(--font-anurati), var(--font-heading), sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 0 24px rgba(0, 255, 213, 0.12);
+}
+
+.brand-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.shard-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-anurati), var(--font-heading), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(0, 255, 213, 0.14);
+}
+
+.shard-title::before,
+.shard-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shard-title::before {
+  clip-path: polygon(0 0, 100% 0, 94% 22%, 9% 34%);
+  transform: translate(0.02em, -0.025em) skewX(-5deg);
+  opacity: 0.32;
+  color: rgba(0, 255, 213, 0.42);
+}
+
+.shard-title::after {
+  clip-path: polygon(7% 62%, 100% 50%, 100% 100%, 0 100%);
+  transform: translate(-0.02em, 0.03em) skewX(4deg);
+  opacity: 0.18;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.shard-wordmark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--font-anurati), var(--font-heading), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 0.98;
+  text-shadow: 0 0 24px rgba(0, 255, 213, 0.14);
+}
+
+.shard-wordmark > span {
+  grid-area: 1 / 1;
+}
+
+.shard-wordmark .shard-top {
+  clip-path: polygon(0 0, 100% 0, 92% 36%, 5% 28%);
+  transform: translate(0.025em, -0.03em) skewX(-5deg);
+  color: rgba(0, 255, 213, 0.58);
+}
+
+.shard-wordmark .shard-mid {
+  clip-path: polygon(3% 25%, 96% 37%, 100% 64%, 0 75%);
+  color: #fff;
+}
+
+.shard-wordmark .shard-bottom {
+  clip-path: polygon(8% 66%, 100% 58%, 100% 100%, 0 100%);
+  transform: translate(-0.025em, 0.03em) skewX(5deg);
+  color: rgba(255, 255, 255, 0.26);
+}
+
+/* ── Layout Components ── */
+.glass-container {
+  background: rgba(8, 9, 11, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+}
+
+.vault-card {
+  background: linear-gradient(165deg, #0c0d12 0%, #08090b 100%);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vault-card:hover {
+  border-color: var(--border-active);
+  box-shadow: 0 0 40px var(--glow-primary);
+  transform: translateY(-2px);
+}
+
+.panel-shell {
+  background: linear-gradient(180deg, rgba(12, 13, 18, 0.88) 0%, rgba(6, 8, 11, 0.74) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Texture ── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ── Animations ── */
+@keyframes neon-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+@keyframes dash-flow {
+  0% { stroke-dashoffset: 90; opacity: 0.18; }
+  50% { opacity: 0.9; }
+  100% { stroke-dashoffset: -90; opacity: 0.18; }
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes orbit-spin {
+  from { stroke-dashoffset: 0; transform: rotate(0deg); }
+  to { stroke-dashoffset: -180; transform: rotate(360deg); }
+}
+
+@keyframes shard-rise {
+  0%, 100% { opacity: 0.18; transform: translateY(8px); }
+  50% { opacity: 0.75; transform: translateY(-8px); }
+}
+
+@keyframes glitch-shard-1 {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 10%, 0 10%); transform: translate(-2px, -2px); }
+  2% { clip-path: polygon(0 15%, 100% 15%, 100% 25%, 0 25%); transform: translate(2px, 1px); }
+  4% { clip-path: polygon(0 40%, 100% 40%, 100% 50%, 0 50%); transform: translate(-1px, -1px); }
+  6% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); transform: translate(0, 0); }
+  100% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); transform: translate(0, 0); }
+}
+
+@keyframes glitch-shard-2 {
+  0% { clip-path: polygon(0 60%, 100% 60%, 100% 70%, 0 70%); transform: translate(2px, 2px); }
+  3% { clip-path: polygon(0 80%, 100% 80%, 100% 90%, 0 90%); transform: translate(-2px, -1px); }
+  5% { clip-path: polygon(0 20%, 100% 20%, 100% 30%, 0 30%); transform: translate(1px, 2px); }
+  7% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); transform: translate(0, 0); }
+  100% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); transform: translate(0, 0); }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 3s infinite ease-in-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
+
+.svg-dash-flow {
+  stroke-dasharray: 18 26;
+  animation: dash-flow 5s linear infinite;
+}
+
+.svg-dash-flow-delayed {
+  animation-delay: -2.1s;
+}
+
+.svg-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 2.2s ease-in-out infinite;
+}
+
+.svg-orbit {
+  stroke-dasharray: 12 18;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 12s linear infinite;
+}
+
+.svg-orbit-reverse {
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+
+.svg-shard-rise {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shard-rise 3s ease-in-out infinite;
+}
+
+.svg-map-label {
+  fill: rgba(148, 163, 184, 0.72);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.svg-map-label-bright {
+  fill: rgba(0, 255, 213, 0.8);
+}
+
+.glitch-shard-1 {
+  display: none;
+}
+
+.glitch-shard-2 {
+  display: none;
+}
+
+/* ── Responsive & Performance ── */
+@media (max-width: 768px) {
+  .glass-container {
+    backdrop-filter: blur(12px);
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: var(--neon);
+  color: #000;
+}

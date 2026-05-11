@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.vaulkyrie-cosigners.json
+.vaulkyrie-pqc-sponsor.json
+.vaulkyrie-sponsored-pqc.json
+relay-server/.vaulkyrie-cosigners.json
+relay-server/.vaulkyrie-pqc-sponsor.json
+relay-server/.vaulkyrie-sponsored-pqc.json
+relay-server/.env
+relay-server/vendor/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Brand preview (temporary)
+.brand-preview/
+
+# Backup files
+*.bak

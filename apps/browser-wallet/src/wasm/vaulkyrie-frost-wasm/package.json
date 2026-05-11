@@ -1,0 +1,20 @@
+{
+  "name": "vaulkyrie-frost-wasm",
+  "type": "module",
+  "collaborators": [
+    "Naveen"
+  ],
+  "description": "WASM bindings for Vaulkyrie FROST threshold signing",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "vaulkyrie_frost_wasm_bg.wasm",
+    "vaulkyrie_frost_wasm.js",
+    "vaulkyrie_frost_wasm.d.ts"
+  ],
+  "main": "vaulkyrie_frost_wasm.js",
+  "types": "vaulkyrie_frost_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

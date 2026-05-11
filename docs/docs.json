@@ -1,0 +1,121 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "palm",
+  "name": "Vaulkyrie",
+  "colors": {
+    "primary": "#14B8A6",
+    "light": "#2DD4BF",
+    "dark": "#0F766E"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/xlogo.jpeg",
+    "dark": "/logo/xlogo.jpeg"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start Here",
+        "icon": "sparkles",
+        "pages": [
+          "index",
+          "overview/codebase-map",
+          "overview/setup"
+        ]
+      },
+      {
+        "group": "Architecture",
+        "icon": "network",
+        "pages": [
+          "architecture/system-architecture",
+          "architecture/onchain-core",
+          "architecture/security-model"
+        ]
+      },
+      {
+        "group": "Wallet Modes",
+        "icon": "wallet-cards",
+        "pages": [
+          "wallet-modes/threshold-vault",
+          "wallet-modes/pqc-wallet",
+          "wallet-modes/privacy-vault"
+        ]
+      },
+      {
+        "group": "Protocol Deep Dives",
+        "icon": "microscope",
+        "pages": [
+          "protocols/mpc-tss-dkg",
+          "protocols/frost",
+          "protocols/winternitz",
+          "protocols/umbra"
+        ]
+      },
+      {
+        "group": "Developer Reference",
+        "icon": "square-code",
+        "pages": [
+          "reference/browser-extension",
+          "reference/relay-server",
+          "reference/rust-sdk-cli",
+          "reference/typescript-sdk",
+          "reference/readiness"
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Website",
+          "href": "https://www.vaulkyrie.xyz/",
+          "icon": "globe"
+        },
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/Vaulkyrie",
+          "icon": "github"
+        },
+        {
+          "anchor": "X",
+          "href": "https://x.com/vaulkyrie_hq",
+          "icon": "twitter"
+        }
+      ]
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/Vaulkyrie"
+      },
+      {
+        "label": "Website",
+        "href": "https://www.vaulkyrie.xyz/"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Main Site",
+      "href": "https://www.vaulkyrie.xyz/"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/Vaulkyrie",
+      "x": "https://x.com/vaulkyrie_hq"
+    }
+  }
+}

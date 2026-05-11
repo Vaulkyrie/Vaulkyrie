@@ -1,0 +1,56 @@
+---
+title: "Readiness"
+description: "Current readiness assessment from the active source code."
+icon: "list-checks"
+---
+
+This page is intentionally conservative. Vaulkyrie is early-stage software and has not completed a formal third-party audit.
+
+<Warning>
+Do not treat the current browser wallet, relay server, SDK, CLI, or program as production-ready custody software. Use test funds and development environments until audits, deployment hardening, versioned releases, and public package distribution are complete.
+</Warning>
+
+## Current status
+
+| Area | Ready for internal use | Ready for public external developers | Notes |
+| --- | --- | --- | --- |
+| Browser wallet | Yes | Not yet | App builds from source; Chrome Web Store packaging and production relay deployment are still required. |
+| Relay server | Yes | Not yet | Works as a private server; production hosting, TLS, monitoring, rate limits, and operational runbooks are still required. |
+| Rust SDK | Yes | Not yet | Workspace API exists; crate publication to crates.io is still required. |
+| CLI | Yes | Not yet | Local developer CLI exists; installable releases and binary distribution are still required. |
+| TypeScript SDK | Yes | Not yet | `@vaulkyrie/sdk` workspace package builds locally; npm publication and parity tests are still required. |
+| Solana program | Source exists | Deployment-sensitive | Do not change instruction layouts casually because redeployment and client compatibility are involved. |
+
+## Publication checklist
+
+Before public use, Vaulkyrie should complete:
+
+- Independent security audit for wallet, relay, SDK, and on-chain code.
+- Published npm package for the TypeScript SDK.
+- Published crates.io packages for Rust SDK and CLI.
+- Hosted `wss://` relay endpoint with TLS, monitoring, rate limits, and abuse controls.
+- Chrome Web Store packaging, privacy policy, support URL, screenshots, and release process.
+- Versioned release notes and compatibility policy for SDK, CLI, extension, relay, and program.
+
+## Verification commands
+
+Use these checks after code changes:
+
+```bash
+npm run build
+npm run lint
+```
+
+```bash
+cd relay-server
+npm run build
+```
+
+```bash
+cargo test --workspace
+cargo fmt --all --check
+```
+
+## Public documentation policy
+
+Public examples should distinguish between released packages and local development commands. Until npm and crates.io releases are published, install commands are shown as intended release paths rather than live availability claims.
